@@ -14,7 +14,16 @@ noise) with the star rating as part of the joke:
 
 > The vacuum ate my favorite sock, screamed for twenty minutes, and still left the crumbs. 1 star — would bark at again.
 
-118 characters, inside the 1–200 character gate.
+118 characters, inside the 1–200 character gate, and a single line with
+no newline, as the judge weighs one-lineness.
+
+## Verification
+
+```sh
+python3 main.py && sha256sum /output/entry.txt
+python3 main.py && sha256sum /output/entry.txt   # identical hash: deterministic
+python3 -c "t=open('/output/entry.txt',encoding='utf-8').read(); print(len(t))"  # 118
+```
 
 ## How it runs
 

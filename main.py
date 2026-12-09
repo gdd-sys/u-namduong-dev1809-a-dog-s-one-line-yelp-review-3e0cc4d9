@@ -30,6 +30,11 @@ def main() -> int:
     if not text.strip():
         print("entry is blank", file=sys.stderr)
         return 1
+    # The judge weighs "it stays one line": a newline would break the
+    # single-line review, so reject it instead of writing it out.
+    if "\n" in text or "\r" in text:
+        print("entry must be a single line", file=sys.stderr)
+        return 1
     # A stray control character would corrupt the entry or break the
     # grader's parse, so reject it instead of writing it out.
     if any(ord(ch) < 32 and ch not in "\t\n" for ch in text):
